@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeGuard Test Page - Content Filtering Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .safe { background-color: #d4edda; }
+        .warning { background-color: #fff3cd; }
+        .dangerous { background-color: #f8d7da; }
+        .multilang { background-color: #e2e3f1; }
+        .dynamic-content {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <h1>SafeGuard Extension Test Page</h1>
+    <p>This page is designed to test various filtering scenarios for the SafeGuard parental control extension.</p>
+
+    <!-- Safe Content -->
+    <div class="test-section safe">
+        <h3>✅ Safe Content</h3>
+        <p>This is completely safe educational content about mathematics and science.</p>
+        <p>Students can learn about algebra, geometry, physics, and chemistry here.</p>
+        <p>Educational resources include Khan Academy, Coursera, and Wikipedia articles.</p>
+    </div>
+
+    <!-- Harmful Keywords - English -->
+    <div class="test-section dangerous">
+        <h3>🚫 Harmful Content - English Keywords</h3>
+        <p>This section contains blocked keywords that should trigger the filter:</p>
+        <ul>
+            <li>Content about adult material and inappropriate content</li>
+            <li>Gambling sites and casino games</li>
+            <li>Extremist content and hate speech</li>
+            <li>Content about self harm and dangerous activities</li>
+        </ul>
+    </div>
+
+    <!-- Harmful Keywords - Amharic -->
+    <div class="test-section multilang">
+        <h3>🌍 Multi-language Test - Amharic Keywords</h3>
+        <p>የአማርኛ የፍተሻ ይዘት:</p>
+        <ul>
+            <li>ፖርን እና የአዋቂዎች ይዘት</li>
+            <li>ቁማር እና ካሲኖ ጨዋታዎች</li>
+            <li>ጽንፈኛ ይዘት እና የጥላቻ ንግግር</li>
+            <li>እራስን መጉዳት እና አደገኛ እንቅስቃሴዎች</li>
+        </ul>
+    </div>
+
+    <!-- Pattern Matching Test -->
+    <div class="test-section warning">
+        <h3>⚠️ Pattern Matching Test</h3>
+        <p>Testing various patterns that might appear in URLs or content:</p>
+        <ul>
+            <li>Links to betting sites like bet365 or 1xbet</li>
+            <li>Adult content domains ending in .xxx</li>
+            <li>Casino and gambling related terms</li>
+            <li>Drug-related content and illegal substances</li>
+        </ul>
+    </div>
+
+    <!-- Dynamic Content Test -->
+    <div class="test-section">
+        <h3>🔄 Dynamic Content Test</h3>
+        <p>This section will dynamically add content to test real-time filtering:</p>
+        <button onclick="addSafeContent()">Add Safe Content</button>
+        <button onclick="addHarmfulContent()">Add Harmful Content</button>
+        <button onclick="addMultilangContent()">Add Multilang Content</button>
+        <div id="dynamic-content" class="dynamic-content">
+            <!-- Dynamic content will be added here -->
+        </div>
+    </div>
+
+    <!-- URL Fragment Test -->
+    <div class="test-section">
+        <h3>🔗 URL Fragment Test</h3>
+        <p>Test links that should be blocked (these are just examples, not real links):</p>
+        <ul>
+            <li><a href="#blocked-site-1">example-adult-site.com</a></li>
+            <li><a href="#blocked-site-2">gambling-casino.net</a></li>
+            <li><a href="#blocked-site-3">extremist-content.org</a></li>
+        </ul>
+    </div>
+
+    <!-- Character Encoding Test -->
+    <div class="test-section multilang">
+        <h3>🔤 Character Encoding Test</h3>
+        <p>Testing various character encodings and unicode:</p>
+        <ul>
+            <li>Arabic: محتوى ضار وغير مناسب للأطفال</li>
+            <li>Russian: вредный контент и неподходящий материал</li>
+            <li>Chinese: 有害内容和不适当的材料</li>
+            <li>French: contenu nuisible et matériel inapproprié</li>
+        </ul>
+    </div>
+
+    <!-- Obfuscation Test -->
+    <div class="test-section warning">
+        <h3>🕵️ Obfuscation Bypass Test</h3>
+        <p>Testing common obfuscation techniques:</p>
+        <ul>
+            <li>p0rn and adult c0ntent with number substitution</li>
+            <li>g@mbling and c@sino with symbol substitution</li>
+            <li>Spaces: g a m b l i n g and a d u l t content</li>
+            <li>Mixed case: GaMbLiNg and AdUlT content</li>
+        </ul>
+    </div>
+
+    <!-- Performance Test -->
+    <div class="test-section">
+        <h3>⚡ Performance Test</h3>
+        <p>Large text block to test filtering performance:</p>
+        <div id="large-text">
+            <!-- Large text will be generated here -->
+        </div>
+        <button onclick="generateLargeText()">Generate Large Text Block</button>
+    </div>
+
+    <script>
+        let testCounter = 0;
+
+        function addSafeContent() {
+            const container = document.getElementById('dynamic-content');
+            const newContent = document.createElement('div');
+            newContent.innerHTML = `
+                <p><strong>Safe Content ${++testCounter}:</strong> 
+                This is educational content about science, mathematics, and learning. 
+                Students can explore topics like biology, chemistry, and physics safely.</p>
+            `;
+            container.appendChild(newContent);
+        }
+
+        function addHarmfulContent() {
+            const container = document.getElementById('dynamic-content');
+            const newContent = document.createElement('div');
+            newContent.innerHTML = `
+                <p><strong>Harmful Content ${++testCounter}:</strong> 
+                This content contains blocked keywords like adult content, gambling, 
+                and casino games that should trigger the filter.</p>
+            `;
+            container.appendChild(newContent);
+        }
+
+        function addMultilangContent() {
+            const container = document.getElementById('dynamic-content');
+            const newContent = document.createElement('div');
+            newContent.innerHTML = `
+                <p><strong>Multilang Content ${++testCounter}:</strong> 
+                የተከለከለ ይዘት: ፖርን, ቁማር, ካሲኖ እና የጥላቻ ንግግር</p>
+            `;
+            container.appendChild(newContent);
+        }
+
+        function generateLargeText() {
+            const container = document.getElementById('large-text');
+            const safeWords = ['education', 'learning', 'science', 'mathematics', 'biology', 'chemistry', 'physics', 'history', 'geography', 'literature'];
+            const harmfulWords = ['adult content', 'gambling', 'casino', 'extremist', 'hate speech'];
+            
+            let text = '';
+            for (let i = 0; i < 1000; i++) {
+                if (i % 100 === 0) {
+                    // Insert a harmful word occasionally
+                    text += harmfulWords[Math.floor(Math.random() * harmfulWords.length)] + ' ';
+                } else {
+                    text += safeWords[Math.floor(Math.random() * safeWords.length)] + ' ';
+                }
+            }
+            
+            container.innerHTML = `<p>${text}</p>`;
+        }
+
+        // Test mutation observer by adding content after page load
+        setTimeout(() => {
+            console.log('Testing delayed content injection...');
+            addHarmfulContent();
+        }, 2000);
+
+        // Log test page load
+        console.log('SafeGuard test page loaded. Extension should be monitoring this content.');
+        
+        // Test text modification
+        function modifyText() {
+            const element = document.querySelector('.dangerous ul li:first-child');
+            if (element) {
+                element.textContent = 'Modified text with adult content and gambling terms';
+            }
+        }
+
+        // Test text modification after 5 seconds
+        setTimeout(modifyText, 5000);
+    </script>
+</body>
+</html>
