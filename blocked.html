@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Blocked - SafeGuard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            width: 100px;
+            height: 100px;
+            background: #dc3545;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 50px;
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        h1 {
+            color: #dc3545;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .blocked-url {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #495057;
+            word-break: break-all;
+        }
+
+        .reason {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+            font-size: 14px;
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .logo {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🛡️</div>
+        <h1>Access Blocked</h1>
+        <p class="subtitle">This website has been blocked by SafeGuard Parental Control to protect you from harmful content.</p>
+        
+        <div class="blocked-url" id="blocked-url">
+            <!-- URL will be populated by JavaScript -->
+        </div>
+
+        <div class="reason" id="reason">
+            <strong>Reason:</strong> <span id="reason-text">Website contains content that violates safety policies</span>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="goBack()">
+                ← Go Back
+            </button>
+            <button class="btn btn-secondary" onclick="goHome()">
+                🏠 Go to Safe Homepage
+            </button>
+        </div>
+
+        <div class="footer">
+            <p>Protected by <span class="logo">SafeGuard</span></p>
+            <p>If you believe this is an error, please contact your parent or guardian.</p>
+        </div>
+    </div>
+
+    <script>
+        // Parse URL parameters
+        function getUrlParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // Initialize page
+        function initializePage() {
+            const blockedUrl = getUrlParameter('url');
+            const reason = getUrlParameter('reason');
+
+            if (blockedUrl) {
+                document.getElementById('blocked-url').textContent = decodeURIComponent(blockedUrl);
+            } else {
+                document.getElementById('blocked-url').textContent = 'Unknown URL';
+            }
+
+            if (reason) {
+                document.getElementById('reason-text').textContent = decodeURIComponent(reason);
+            }
+
+            // Log the blocked attempt
+            console.log('SafeGuard: Blocked access to', blockedUrl, 'Reason:', reason);
+            
+            // Send analytics to background script (optional)
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                chrome.runtime.sendMessage({
+                    action: 'logBlockedAttempt',
+                    url: blockedUrl,
+                    reason: reason,
+                    timestamp: new Date().toISOString()
+                });
+            }
+        }
+
+        // Navigation functions
+        function goBack() {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            // Redirect to a safe homepage
+            const safeHomepages = [
+                'https://www.google.com',
+                'https://www.wikipedia.org',
+                'https://www.khanacademy.org'
+            ];
+            
+            window.location.href = safeHomepages[0];
+        }
+
+        // Prevent bypassing the block
+        function preventBypass() {
+            // Disable right-click context menu
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Disable common keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                // Disable F12, Ctrl+Shift+I, Ctrl+U, etc.
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                    (e.ctrlKey && e.key === 'u') ||
+                    (e.ctrlKey && e.shiftKey && e.key === 'C')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+            // Clear the page URL from history
+            if (window.history.replaceState) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+            preventBypass();
+        });
+
+        // Prevent navigation away from block page
+        window.addEventListener('beforeunload', function(e) {
+            // Only allow navigation via our approved buttons
+            if (!window.safeguardAllowNavigation) {
+                e.preventDefault();
+                e.returnValue = '';
+                return '';
+            }
+        });
+
+        // Set flag when using approved navigation
+        function setNavigationFlag() {
+            window.safeguardAllowNavigation = true;
+        }
+
+        // Override the navigation functions to set the flag
+        const originalGoBack = goBack;
+        const originalGoHome = goHome;
+
+        goBack = function() {
+            setNavigationFlag();
+            originalGoBack();
+        };
+
+        goHome = function() {
+            setNavigationFlag();
+            originalGoHome();
+        };
+    </script>
+</body>
+</html>

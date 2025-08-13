@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2024-01-15T10:00:00Z",
+  "blocked_sites": [
+    "*.porn.com",
+    "*.xxx",
+    "*.adult.com",
+    "*.gambling.com",
+    "*.casino.com",
+    "*.bet.com",
+    "pornhub.com",
+    "xvideos.com",
+    "redtube.com",
+    "888casino.com",
+    "betway.com",
+    "1xbet.com"
+  ],
+  "blocked_patterns": [
+    ".*\\.xxx$",
+    ".*porn.*",
+    ".*adult.*",
+    ".*casino.*",
+    ".*gambling.*",
+    ".*bet365.*"
+  ],
+  "keywords": {
+    "en": [
+      "porn",
+      "adult content",
+      "gambling",
+      "casino",
+      "bet now",
+      "extremist",
+      "terrorist",
+      "suicide",
+      "self harm",
+      "drug dealer",
+      "weapons for sale",
+      "hate speech"
+    ],
+    "am": [
+      "ፖርን",
+      "የአዋቂዎች ይዘት",
+      "ቁማር",
+      "ካሲኖ",
+      "አሁን ውርርድ",
+      "ጽንፈኛ",
+      "ሽብርተኛ",
+      "ራስን ማጥፋት",
+      "እራስን መጉዳት",
+      "የአደንዛዥ እፅ ሻጭ",
+      "የጦር መሳሪያ ሽያጭ",
+      "የጥላቻ ንግግር"
+    ]
+  },
+  "categories": {
+    "adult": {
+      "enabled": true,
+      "sites": ["*.porn.com", "*.xxx", "*.adult.com"],
+      "keywords": ["porn", "adult content"]
+    },
+    "gambling": {
+      "enabled": true,
+      "sites": ["*.gambling.com", "*.casino.com", "*.bet.com"],
+      "keywords": ["gambling", "casino", "bet now"]
+    },
+    "extremist": {
+      "enabled": true,
+      "sites": [],
+      "keywords": ["extremist", "terrorist", "hate speech"]
+    },
+    "self_harm": {
+      "enabled": true,
+      "sites": [],
+      "keywords": ["suicide", "self harm"]
+    },
+    "drugs": {
+      "enabled": true,
+      "sites": [],
+      "keywords": ["drug dealer", "weapons for sale"]
+    }
+  },
+  "whitelist": [
+    "google.com",
+    "youtube.com",
+    "wikipedia.org",
+    "khan academy.org",
+    "coursera.org"
+  ]
+}
